@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickman Hybrid Cinematic Engine</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Stickman Hybrid Cinematic Engine</h1><p>Naskah + voice-over jadi video, langsung di HP.</p></header>
+<main>
+<section class="stage"><canvas id="stage" width="360" height="640"></canvas>
+<div class="bar"><div id="bar"></div></div><p id="status">Siap.</p></section>
+<section><h2>Naskah</h2>
+<textarea id="script" rows="7"></textarea>
+<label>Upload naskah (.txt)<input type="file" id="fScript" accept=".txt,text/plain"></label>
+<label>Upload voice-over (MP3/WAV)<input type="file" id="fVoice" accept="audio/*"></label>
+<label>Musik latar (opsional)<input type="file" id="fMusic" accept="audio/*"></label></section>
+<section><h2>Pengaturan</h2><div class="grid">
+<label>Rasio<select id="ratio"><option>9:16</option><option>16:9</option><option>1:1</option></select></label>
+<label>Kualitas<select id="quality"><option value="1080">1080p</option><option value="720">720p (ringan)</option></select></label>
+<label>Nama tokoh<input id="cName"></label>
+<label>Warna tubuh<input type="color" id="cColor"></label>
+<label>Tebal garis<input type="range" id="cW" min="3" max="10"></label>
+<label>Ukuran kepala<input type="range" id="cHead" min="14" max="30"></label>
+<label>Volume suara<input type="range" id="vVoice" min="0" max="1" step=".05" value="1"></label>
+<label>Volume musik<input type="range" id="vMusic" min="0" max="1" step=".05" value=".5"></label>
+</div><button id="bSave" class="ghost">Simpan karakter</button></section>
+<section class="actions">
+<button id="bGen">Generate Animation</button>
+<button id="bPrev" disabled>Preview</button>
+<button id="bRec" disabled>Render Video</button>
+<button id="bStop" class="ghost" disabled>Stop</button>
+<a id="dl" class="btn" hidden>Download WebM</a></section>
+<section><h2>Adegan</h2><div id="scenes">Belum ada. Tekan Generate.</div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="character.js"></script><script src="animation.js"></script>
+<script src="environment.js"></script><script src="camera.js"></script>
+<script src="director.js"></script><script src="audio.js"></script>
+<script src="renderer.js"></script><script src="app.js"></script>
+</body></html>
